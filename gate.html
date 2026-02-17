@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 13th Gate - Digital Architecture</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <style>
+   /* --- THE DIGITAL GATE UPGRADE --- */
+    .gate-hero {
+        height: 100vh;
+        background: radial-gradient(circle at center, #1a0505 0%, #000 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 5px solid var(--royal-gold);
+    }
+
+    /* DIGITAL ARCHWAY - Futuristic Glow */
+    .shahi-door-frame {
+        position: absolute;
+        width: 85%;
+        max-width: 950px;
+        height: 94%; /* Extended to look like a tall gate */
+        bottom: -5%;
+        border-top: 4px solid var(--royal-gold);
+        border-left: 4px solid var(--royal-gold);
+        border-right: 4px solid var(--royal-gold);
+        border-radius: 50% 50% 0 0 / 45% 45% 0 0;
+        /* Triple Glow Effect */
+        box-shadow: 
+            0 0 20px rgba(212, 175, 55, 0.4),
+            inset 0 0 40px rgba(212, 175, 55, 0.2),
+            0 0 60px rgba(212, 175, 55, 0.1);
+        z-index: 1;
+        background: linear-gradient(to top, rgba(128, 0, 0, 0.05), transparent);
+    }
+
+    /* THE DIGITAL SCANNER LINE - Ye line up-down move karegi */
+    .shahi-door-frame::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--royal-gold);
+        box-shadow: 0 0 15px var(--royal-gold), 0 0 30px var(--royal-gold);
+        animation: scanLine 4s infinite ease-in-out;
+        opacity: 0.7;
+    }
+
+    /* CYBER GRID BACKGROUND - Floor effect */
+    .gate-glow::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        width: 200%;
+        height: 400px;
+        background-image: 
+            linear-gradient(rgba(212, 175, 55, 0.1) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(212, 175, 55, 0.1) 1px, transparent 1px);
+        background-size: 50px 50px;
+        transform: perspective(500px) rotateX(60deg);
+        z-index: -1;
+        animation: gridMove 10s linear infinite;
+    }
+
+    @keyframes scanLine {
+        0% { top: 10%; opacity: 0; }
+        50% { top: 50%; opacity: 1; }
+        100% { top: 90%; opacity: 0; }
+    }
+
+    @keyframes gridMove {
+        from { background-position: 0 0; }
+        to { background-position: 0 50px; }
+    }
+
+    .hero-title {
+        font-family: 'Cinzel', serif;
+        font-size: clamp(2.5rem, 8vw, 6rem);
+        color: var(--royal-gold);
+        text-shadow: 0 0 15px rgba(212, 175, 55, 0.7);
+        letter-spacing: 12px;
+        animation: flicker 3s infinite;
+    }
+
+    @keyframes flicker {
+        0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+        20%, 24%, 55% { opacity: 0.5; text-shadow: none; }
+    }
+    .hero-subtitle {
+        color: #fff;
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-size: 1.5rem;
+        letter-spacing: 5px;
+        opacity: 0.8;
+    }
+
+    /* ANIMATIONS */
+    @keyframes portalGlow {
+        from { text-shadow: 0 0 20px rgba(212, 175, 55, 0.5); transform: scale(1); }
+        to { text-shadow: 0 0 40px rgba(212, 175, 55, 1); transform: scale(1.02); }
+    }
+
+    /* SHAHI BUTTON ENHANCED */
+    .btn-entrance {
+        margin-top: 40px;
+        padding: 15px 50px;
+        background: transparent;
+        color: var(--royal-gold);
+        border: 2px solid var(--royal-gold);
+        font-family: 'Cinzel', serif;
+        font-size: 1.2rem;
+        position: relative;
+        overflow: hidden;
+        transition: 0.5s;
+    }
+
+    .btn-entrance:hover {
+        background: var(--royal-gold);
+        color: #000;
+        box-shadow: 0 0 30px var(--royal-gold);
+        letter-spacing: 3px;
+    }
+    
+        /* --- 1. THEME VARIABLES --- */
+        :root {
+            --royal-red: #800000;
+            --royal-gold: #D4AF37;
+            --cream-bg: #FFFDD0;
+            --dark-brick: #2c0e0e;
+        }
+
+        body {
+            background-color: var(--cream-bg);
+            font-family: 'Playfair Display', serif;
+            overflow-x: hidden;
+        }
+
+        /* --- 2. CUSTOM SCROLLBAR (Chrome/Safari) --- */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--dark-brick); }
+        ::-webkit-scrollbar-thumb { background: var(--royal-gold); border-radius: 5px; }
+
+        /* --- 3. THE GRAND HERO SECTION (The Gate Visual) --- */
+        .gate-hero {
+            height: 100vh;
+            background: linear-gradient(rgba(44, 14, 14, 0.8), rgba(44, 14, 14, 0.9)), 
+                        url('https://images.unsplash.com/photo-1596068579435-263a92540b07?q=80&w=2070&auto=format&fit=crop'); 
+            background-size: cover;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--royal-gold);
+            position: relative;
+            border-bottom: 10px solid var(--royal-gold);
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: 5rem;
+            text-shadow: 4px 4px 0px #000;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        /* --- 4. THE CARD (Specificity Challenge) --- */
+        /* Is class ka vazan Bootstrap se zyada hai */
+        .card.shahi-border {
+            border: 4px solid var(--royal-red);
+            border-radius: 20px 20px 0 0; /* Arch Shape */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.4s ease;
+            background: white;
+            overflow: hidden;
+        }
+
+        .card.shahi-border:hover {
+            transform: translateY(-10px); /* Lift effect */
+            border-color: var(--royal-gold);
+        }
+
+        .card-header-custom {
+            background-color: var(--royal-red);
+            color: var(--royal-gold);
+            font-family: 'Cinzel', serif;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 3px solid var(--royal-gold);
+        }
+
+        /* --- 5. ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 6. BUTTONS --- */
+        .btn-royal {
+            background-color: transparent;
+            border: 2px solid var(--royal-gold);
+            color: var(--royal-gold);
+            padding: 10px 30px;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-royal:hover {
+            background-color: var(--royal-gold);
+            color: var(--dark-brick);
+            box-shadow: 0 0 15px var(--royal-gold);
+        }
+
+    
+</style>
+</head>
+<header class="gate-hero">
+    <div class="shahi-door-frame"></div>
+    <div class="gate-glow"></div>
+
+    <div class="hero-content">
+        <div class="mb-4" style="color: var(--royal-gold); font-size: 2.5rem; animation: pulse 2s infinite;">
+            <i class="fas fa-microchip"></i>
+        </div>
+        
+        <h1 class="hero-title">BAB-E-DIGITAL</h1>
+        
+        <div class="d-flex align-items-center justify-content-center mb-4">
+            <div style="height: 1px; width: 60px; background: linear-gradient(to left, var(--royal-gold), transparent);"></div>
+            <p class="hero-subtitle mx-3 mb-0" style="text-transform: uppercase; font-weight: 300;">The 13th Gate of Lahore</p>
+            <div style="height: 1px; width: 60px; background: linear-gradient(to right, var(--royal-gold), transparent);"></div>
+        </div>
+        
+        <a href="#vision" class="btn btn-entrance">
+            <span class="me-2">INITIALIZE SYSTEM</span>
+            <i class="fas fa-fingerprint"></i>
+        </a>
+    </div>
+
+    <div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--royal-gold); opacity: 0.6;">
+        <div style="width: 25px; height: 45px; border: 2px solid var(--royal-gold); border-radius: 15px; display: flex; justify-content: center; padding-top: 5px;">
+            <div style="width: 4px; height: 8px; background: var(--royal-gold); border-radius: 2px; animation: scrollDown 2s infinite;"></div>
+        </div>
+    </div>
+</header>
+
+<style>
+@keyframes scrollDown {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(20px); opacity: 0; }
+}
+@keyframes pulse {
+    0% { transform: scale(1); filter: drop-shadow(0 0 0px var(--royal-gold)); }
+    50% { transform: scale(1.1); filter: drop-shadow(0 0 15px var(--royal-gold)); }
+    100% { transform: scale(1); filter: drop-shadow(0 0 0px var(--royal-gold)); }
+}
+</style>
+
+
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: rgba(44, 14, 14, 0.95); border-bottom: 2px solid var(--royal-gold);">
+        <div class="container">
+            <a class="navbar-brand" href="#" style="font-family: 'Cinzel', serif; color: var(--royal-gold);">
+                <i class="fas fa-dungeon me-2"></i> THE 13TH GATE
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link text-white" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#vision">Vision</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#team">Architects</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="gate-hero">
+        <div class="container">
+            <h1 class="hero-title">Welcome To Digital LAHORE</h1>
+            <p class="hero-subtitle">Heart of Lahore</p>
+            <a href="#vision" class="btn btn-royal btn-lg mt-4">ENTER THE GATE</a>
+        </div>
+    </header>
+
+    <main class="container py-5" id="vision">
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <h2 style="color: var(--royal-red); font-family: 'Cinzel', serif; font-weight: bold;">
+                    <span style="border-bottom: 3px solid var(--royal-gold);">Restoring The Glory</span>
+                </h2>
+                <p class="lead mt-3">We are merging the historic architecture of Lahore with the speed of modern technology.</p>
+            </div>
+        </div>
+
+        <div class="row g-5">
+            <div class="col-md-6">
+                <div class="card shahi-border h-100">
+                    <div class="card-header-custom">
+                        <h3><i class="fas fa-smog"></i> The Challenge</h3>
+                    </div>
+                    <img src="https://thumbs.dreamstime.com/b/environmental-impact-car-emitting-exhaust-traffic-jam-under-smog-foggy-386840844.jpg" class="card-img-top" style="height: 250px; object-fit: cover; opacity: 0.8;">
+                    <div class="card-body p-4 text-center">
+                        <h4 class="fw-bold mb-3">Traffic & Smog</h4>
+                        <p class="card-text text-secondary">
+                            Lahore is choking. The historic gates are blocked by traffic, and the air quality is hazardous. 
+                            The old infrastructure cannot handle modern demands.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shahi-border h-100">
+                    <div class="card-header-custom">
+                        <h3><i class="fas fa-microchip"></i> The Solution</h3>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1000&auto=format&fit=crop" class="card-img-top" style="height: 250px; object-fit: cover;">
+                    <div class="card-body p-4 text-center">
+                        <h4 class="fw-bold mb-3">AI Traffic Grid</h4>
+                        <p class="card-text text-secondary">
+                            A smart network of sensors installed at every historic gate. 
+                            We use AI to redirect traffic flow in real-time, reducing idle time and smog emissions by 40%.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="container-fluid py-5 text-white mt-5" style="background-color: var(--royal-red);">
+        <div class="row text-center">
+            <div class="col-md-3 mb-3">
+                <h2 class="display-4 fw-bold text-warning">12</h2>
+                <p>Historic Gates</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <h2 class="display-4 fw-bold text-warning">01</h2>
+                <p>Digital Gate</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <h2 class="display-4 fw-bold text-warning">40%</h2>
+                <p>Less Smog</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <h2 class="display-4 fw-bold text-warning">24/7</h2>
+                <p>AI Monitoring</p>
+            </div>
+        <section id="the-12-gates" class="py-5" style="background-color: var(--cream-bg); border-top: 5px solid var(--royal-gold);">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-lg-12">
+                <h2 style="color: var(--royal-red); font-family: 'Cinzel', serif; font-weight: bold; font-size: 3rem;">
+                    THE 12 ANCESTRAL GATES
+                </h2>
+                <div class="d-flex justify-content-center align-items-center">
+                    <div style="height: 2px; width: 80px; background: var(--royal-gold);"></div>
+                    <p class="mx-3 mb-0 fw-bold" style="letter-spacing: 2px; color: var(--dark-brick);">LAHORE'S ETERNAL HERITAGE</p>
+                    <div style="height: 2px; width: 80px; background: var(--royal-gold);"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card shahi-border h-100">
+                    <div class="card-header-custom" style="font-size: 0.8rem; letter-spacing: 1px;">THE ARTIST'S ENTRANCE</div>
+                    <img src="https://live.staticflickr.com/5230/5668993911_9074328eea_z.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Bhati Gate">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold text-uppercase" style="color: var(--royal-red);">Bhati Gate</h5>
+                        <p class="small text-muted" style="font-size: 0.85rem;">Named after Bhati Rajputs. It's the hub of Lahore's traditional art and culture.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card shahi-border h-100">
+                    <div class="card-header-custom" style="font-size: 0.8rem; letter-spacing: 1px;">HEART OF THE CITY</div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRN1iMf9triNgXA3wUF64RMq7fYvNG7grxNg&s" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Lohari Gate">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold text-uppercase" style="color: var(--royal-red);">Lohari Gate</h5>
+                        <p class="small text-muted" style="font-size: 0.85rem;">One of the oldest gates, named after the city of Lahore. Famous for its food street.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card shahi-border h-100">
+                    <div class="card-header-custom" style="font-size: 0.8rem; letter-spacing: 1px;">THE ROYAL PORTAL</div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRn_rpZX3WkYfTD7A3oJSxvhlBeucYjexgbDg&s" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Delhi Gate">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold text-uppercase" style="color: var(--royal-red);">Delhi Gate</h5>
+                        <p class="small text-muted" style="font-size: 0.85rem;">Leading towards Delhi, this gate houses the Shahi Hammam and Wazir Khan Mosque.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card shahi-border h-100">
+                    <div class="card-header-custom" style="font-size: 0.8rem; letter-spacing: 1px;">NORTHERN GATEWAY</div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwUXZr5eaUHK4d8llOr1lYlKOAngC_drZ1GA&s" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Kashmiri Gate">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold text-uppercase" style="color: var(--royal-red);">Kashmiri Gate</h5>
+                        <p class="small text-muted" style="font-size: 0.85rem;">Faces the valley of Kashmir. Known for its bustling traditional wholesale markets.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card shahi-border h-100">
+                    <div class="card-header-custom" style="font-size: 0.8rem; letter-spacing: 1px;">THE LION'S PASSAGE</div>
+                    <img src="https://coinventmediastorage.blob.core.windows.net/media-storage-container/gphoto_ChIJB-koDgAbGTkR4qAYA8K-sBE_0.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Sheranwala Gate">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold text-uppercase" style="color: var(--royal-red);">Sheranwala Gate</h5>
+                        <p class="small text-muted" style="font-size: 0.85rem;">Originally Khizri Gate, later named after the stone lions placed by Sikh rulers.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card shahi-border h-100">
+                    <div class="card-header-custom" style="font-size: 0.8rem; letter-spacing: 1px;">POLITICAL HUB</div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOlKwvcHzrGlNfc9-EqKEg_MMMQaiV1B2P_A&s" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Mochi Gate">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold text-uppercase" style="color: var(--royal-red);">Mochi Gate</h5>
+                        <p class="small text-muted" style="font-size: 0.85rem;">Famous for political history and 'Mochi Bagh'. A symbol of public power.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card shahi-border h-100">
+                    <div class="card-header-custom" style="font-size: 0.8rem; letter-spacing: 1px;">COMMERCIAL ARTERY</div>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Lohari_Gate.JPG/4608px-Mapcarta.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Shah Alami Gate">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold text-uppercase" style="color: var(--royal-red);">Shah Alami</h5>
+                        <p class="small text-muted" style="font-size: 0.85rem;">Named after Emperor Shah Alam. Now the biggest trade center in the Walled City.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card shahi-border h-100">
+                    <div class="card-header-custom" style="font-size: 0.8rem; letter-spacing: 1px;">GATE OF TRADITION</div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiqUpmpzYlAq-wiDOssHaG6mpFLh4mZK3pPQ&s" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Taxali Gate">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold text-uppercase" style="color: var(--royal-red);">Taxali Gate</h5>
+                        <p class="small text-muted" style="font-size: 0.85rem;">Home of the royal mint and musicians. A place of rich cultural heritage.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card shahi-border h-100">
+                    <div class="card-header-custom" style="font-size: 0.8rem; letter-spacing: 1px;">THE RADIANT GATE</div>
+                    <img src="https://media-cdn.tripadvisor.com/media/photo-s/0a/9a/71/b2/roshnai-gate.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Raushnai Gate">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold text-uppercase" style="color: var(--royal-red);">Raushnai Gate</h5>
+                        <p class="small text-muted" style="font-size: 0.85rem;">The gateway for royalty. Historically lit up at night for the Mughal nobles.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card shahi-border h-100">
+                    <div class="card-header-custom" style="font-size: 0.8rem; letter-spacing: 1px;">MASJIDI PASSAGE</div>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Masti_Gate_Click_By_Jawaad_Ahmad.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Masti Gate">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold text-uppercase" style="color: var(--royal-red);">Masti Gate</h5>
+                        <p class="small text-muted" style="font-size: 0.85rem;">A corruption of 'Masjidi'. It leads to the Royal Mosque of Empress Maryam Zamani.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card shahi-border h-100">
+                    <div class="card-header-custom" style="font-size: 0.8rem; letter-spacing: 1px;">THE SECRET ENTRY</div>
+                    <img src="mori gate.png" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Mori Gate">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold text-uppercase" style="color: var(--royal-red);">Mori Gate</h5>
+                        <p class="small text-muted" style="font-size: 0.85rem;">The smallest of all gates. Primarily used for city services and logistics.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card shahi-border h-100">
+                    <div class="card-header-custom" style="font-size: 0.8rem; letter-spacing: 1px;">THE EMPEROR'S HUB</div>
+                    <img src="https://i.pinimg.com/736x/f2/ce/e5/f2cee585c4006566f9f6de3666a62644.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Akbari Gate">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold text-uppercase" style="color: var(--royal-red);">Akbari Gate</h5>
+                        <p class="small text-muted" style="font-size: 0.85rem;">Named after Emperor Akbar. It's the gateway to Lahore's largest spice market.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <footer class="text-center py-4" style="background-color: var(--dark-brick); color: var(--royal-gold); border-top: 5px solid var(--royal-gold);">
+        <p class="mb-0">&copy; 2026 The 13th Gate Project | Designed by <strong>Ukasha</strong></p>
+        <small class="text-white-50">Built with HTML5, Bootstrap 5 & Passion.</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
